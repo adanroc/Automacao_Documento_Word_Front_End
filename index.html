@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- <html lang="pt-BR" data-bs-them="light"> -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumental Automático</title>
+    <link type="text/css" rel="stylesheet" href="./style.css">    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+</head>
+<body>
+
+    <div class="container-fluid">
+        <h2 class="text-center m-5">Relatório Mensal Automatizado</h2>
+        
+        <div class="card p-9 m-5 border">
+
+            <form id="formulario" class="g-3">                  
+                <div class="row">
+                    <div class="col">
+                        <label class="form-label" for="nome-instrutor">Instrutor</label>
+                        <input id="nome-instrutor" class="form-control" type="text" value="Adan da Silva Rocha" readonly required>
+                    </div>                
+                </div>
+
+                <hr class="my-8 w-12">
+
+                <div class="row">
+                    <div class="col-5">
+                        <label class="form-label" for="nome-curso">Nome do Curso</label>
+                        <input id="nome-curso" class="form-control" type="text" value="Curso Técnico em Desenvolvimento de Sistemas" readonly required>
+                    </div>
+        
+                    <div class="col-5">
+                        <label class="form-label" for="local-curso">Local do Curso</label>
+                        <input id="local-curso" class="form-control" type="text" value="EEPROF Bernardino Pereira de Barros" readonly required>
+                    </div>
+        
+                    <div class="col">
+                        <label class="form-label" for="municipio">Município</label>
+                        <input id="municipio" class="form-control" type="text" value="Abaetetuba" readonly required>
+                    </div>
+                </div>
+
+                <hr class="my-8 w-12">
+
+                <div class="row">
+                    <div class="col">
+                        <label class="form-label" for="turma">Turma</label>
+                        <input id="turma"class="form-control" type="text" value="M1I9EP03 (TÉC)" readonly required>
+                    </div>
+        
+                    <div class="col">
+                        <label class="form-label" for="codigo">Código</label>
+                        <input id="codigo"class="form-control" type="text" value=" " readonly required>
+                    </div>
+
+                    <div class="col">
+                        <label class="form-label" for="total-alunos">Total Alunos</label>
+                        <input id="total-alunos"class="form-control" type="text" value="30" readonly required>
+                    </div>
+        
+                    <div class="col">
+                        <label class="form-label" for="turno">Turno</label>
+                        <input id="turno"class="form-control" type="text" value="Tarde" readonly required>
+                    </div>
+        
+                    <div class="col">
+                        <label class="form-label" for="carga-horaria-diaria">Carga Horária Diária</label>
+                        <input id="carga-horaria-diaria" class="form-control" type="text" value="3" readonly required>
+                    </div>
+                </div>
+
+                <label class="form-label" for="concluinte">Concluinte ?</label>
+                <input class="form-control" type="checkbox" id="concluinte">
+
+                <table id="tabela-alunos" class="table">
+                    <thead>
+                        <th>#</th>
+                        <th>Nome</th>
+                        <th>Nota</th>
+                        <th>Presença</th>
+                    </thead>
+                    <tbody>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tbody>
+                </table>
+
+                <hr class="my-8 w-12">
+
+                <div class="row">
+                    <div class="col-6">
+                        <label class="form-label" for="data-emissao">Data Emissão do Relatório</label>
+                        <input id="data-emissao" class="form-control" type="date" required>
+                    </div>
+                </div> 
+
+                <hr class="my-8 w-12">
+
+                <div class="row mb-6">   
+                    <div class="col-6">
+                        <label for="" class="form-label">Período Inicial</label>            
+                        <input id="periodo-inicial" class="form-control" type="date" required>
+                    </div>
+        
+                    <div class="col-6">
+                        <label class="form-label" for="periodo-final">Período Final</label>
+                        <input id="periodo-final" class="form-control" type="date" required>
+                    </div>
+                </div>
+        
+                <div class="row mb-6">
+                    <div class="col-6 d-flex align-items-center gap-2">
+                        <p class="mb-0">Carga Horária Total:</p>
+                        <span 
+                        id="carga-horaria-total" 
+                        class="badge bg-primary p-4 fs-sm fg-white">
+                        </span>                          
+                    </div>
+                </div>
+
+                <hr class="my-8 w-15">
+
+                <div class="row mb-6">
+                    <div class="col">
+                        <span>Horários Escola:</span>
+                    </div>
+                </div>
+
+                <div class="row mb-6">
+                    <div class="col">1</div>
+                    <div class="col">2</div>
+                    <div class="col">3</div>
+                    <div class="col">&nbsp;&nbsp;</div>
+                    <div class="col">4</div>
+                    <div class="col">5</div>
+                    <div class="col">6</div>
+                    <div class="col">&nbsp;&nbsp;</div>
+                    <div class="col">7</div>
+                    <div class="col">8</div>
+                    <div class="col">&nbsp;&nbsp;</div>
+                    <div class="col">9</div>                   
+                </div>
+                <div class="row mb-6">
+                    <div class="col">7:00 às 7:50</div>
+                    <div class="col">7:50 às 8:40</div>
+                    <div class="col">8:40 às 9:30</div>
+                    <div class="col">intervalo</div>
+                    <div class="col">9:45 às 10:35</div>
+                    <div class="col">10:35 às 11:25</div>
+                    <div class="col">11:25 às 12:15</div>
+                    <div class="col">Almoço</div>
+                    <div class="col">13:15 às 14:05</div>
+                    <div class="col">14:05 às 14:55</div>
+                    <div class="col">intervalo</div>
+                    <div class="col">15:10 às 16:00</div>                   
+                </div>
+
+                <hr class="my-8 w-15">
+                
+                <table id="tabela-dias-do-periodo" class="table">
+                    <thead>
+                        <tr id="cabecalho-tabela">
+                            <th scope="col">#</th>
+                            <th>Dia/Mês</th>
+                            <th>Dia semana</th>
+                            <!-- <th id="coluna-carga-hora" scope="col">Carga Horária</th> -->
+                            <th>Carga Horária</th>
+                            <th>Hora entrada</th>
+                            <th>Hora saída</th>
+                            <th>Conteúdo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela"></tbody>
+                </table>
+
+                <div class="row">
+                    <div class="col d-grid">
+                        <button type="submit" class="btn btn-lg btn-solid theme-primary" id="btn-gerar-relatorio">Gerar Relatório (.docx)</button>
+                    </div>
+                </div>
+            </form>
+
+        <!-- div card -->
+        </div> 
+    <!-- div container -->
+    </div>   
+
+    <!-- loading: spinner Bootstrap -->
+    <div 
+     id="loading" 
+     class="d-none position-fixed top-0 start-0 w-100 h-100 
+     bg-dark bg-opacity-50 align-items-center justify-content-center"
+     style="z-index: 9999;">
+        <div class="bg-white rounded shadow p-5 text-center">
+            <div class="spinner-border text-primary mb-3"
+                style="width: 3rem; height: 3rem;"
+                role="status">
+            </div>
+            <h5>Gerando documento Word...</h5>
+            <p class="text-secondary mb-0">
+                Aguarde enquanto o diário de turma é processado.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Biblioteca: PizZip	Ler e manipular a estrutura interna do arquivo Word -->
+    <script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.8/dist/pizzip.min.js"></script>
+    <!-- Biblioteca: Docxtemplater	Substituir variáveis e gerar linhas dinâmicas -->
+    <script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.50.0/build/docxtemplater.js"></script>
+    <!-- Biblioteca: FileSaver.js	Realizar o download do documento gerado -->
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <!-- Biblioteca: Bootstrap 6, Estilização e Responsividade gerado Css -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="./app.js"></script>
+</body>
+</html>
